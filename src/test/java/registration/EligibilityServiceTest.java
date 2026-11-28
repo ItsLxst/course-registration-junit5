@@ -67,4 +67,11 @@ class EligibilityServiceTest {
         assertEquals(expected, service.isEligible(student, course));
     }
 
+    @Test
+    void notEligibleWhenCourseIsNull() {
+        Student student = new Student("20231234", "Ayse");
+
+        assertFalse(service.isEligible(student, null));
+    }
+
 }

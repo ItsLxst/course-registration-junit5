@@ -1,4 +1,4 @@
-# Course Registration System (SWE431 JUnit 5 group project)
+# Course Registration System (SWE431 JUnit 5 group project, Group 6)
 
 A small course registration system in Java 17, tested with JUnit 5.
 
@@ -31,7 +31,7 @@ mvn test -Dtest=ValidatorTest
 | 2 | Göknil Bilge | Enrollment eligibility and prerequisites | `EligibilityService` | `EligibilityServiceTest` |
 | 3 | Deo Gratias| Course capacity and duplicate enrollment | `CapacityService` | |
 | 4 | Furkan Kındığılı | Course withdrawal | `WithdrawalService` | `WithdrawalServiceTest` |
-| 5 |  Mohammad Alnajjar| Waitlist and promotion | `WaitlistService` | |
+| 5 | Mohammad Alnajjar| Waitlist and promotion | `WaitlistService` | |
 
 Test design for each area is in `docs/memberN/`.
 
