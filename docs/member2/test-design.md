@@ -37,7 +37,23 @@ Invalid input (null) returns `false`. The Javadoc describes `isEligible` as a de
 
 **Parameterized test:** E6 (`@CsvSource`).
 
+## Control-flow graph and basis paths: `isEligible`
+
+![CFG](cfg-isEligible.png)
+
+Nodes N = 7 (6 statements/decisions + exit), edges E = 9, so V(G) = E - N + 2 = 9 - 7 + 2 = 4. There are 3 decisions, and 3 + 1 = 4 matches. `student == null` and `course == null` are separate nodes because `||` short-circuits.
+
+| Path | Nodes | Situation | Feasible | Test |
+|---|---|---|---|---|
+| P1 | 1-3-exit | student is null | Yes | `notEligibleWhenStudentIsNull` |
+| P2 | 1-2-3-exit | student given, course is null | Yes | `notEligibleWhenCourseIsNull` |
+| P3 | 1-2-4-5-exit | course already completed | Yes | `notEligibleWhenCourseAlreadyCompleted` |
+| P4 | 1-2-4-6-exit | all checks pass, result from `hasPrerequisites` | Yes | `eligibleWhenAllPrerequisitesCompleted` |
+
+Each path uses at least one edge that no earlier path used, so the four paths are independent. All four are feasible, and together they cover all 9 edges.
+
 ## Evidence
 
 - `junit-results.png`: JUnit run of the whole suite
 - `coverage.png`: JaCoCo coverage of `EligibilityService`
+- `cfg-isEligible.png`: control-flow graph of `isEligible`
