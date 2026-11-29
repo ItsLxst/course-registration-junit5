@@ -12,25 +12,32 @@ Invalid input (null) returns `false`. The Javadoc describes `isEligible` as a de
 
 ## Enrollment decision table
 
-| Condition / action | R1 | R2 | R3 | R4 |
-|---|---|---|---|---|
-| Student or course is null | Y | N | N | N |
-| Course already completed | - | Y | N | N |
-| All prerequisites completed (or none required) | - | - | N | Y |
-| **Eligible** | false | false | false | true |
+The decision covers the whole enrollment: first eligibility (`EligibilityService.isEligible`), then the registration rules (`CapacityService.enroll`).
+
+| Condition / action | R1 | R2 | R3 | R4 | R5 | R6 |
+|---|---|---|---|---|---|---|
+| Student or course is null | Y | N | N | N | N | N |
+| Course already completed | - | Y | N | N | N | N |
+| All prerequisites completed (or none required) | - | - | N | Y | Y | Y |
+| Student already enrolled in the course | - | - | - | Y | N | N |
+| Course is full | - | - | - | - | Y | N |
+| **Eligible** | false | false | false | true | true | true |
+| **Enrollment result** | not allowed | not allowed | not allowed | `RegistrationException` | `RegistrationException` | student enrolled |
 
 "-" means the condition is not evaluated, because an earlier condition already decides the result.
+
+R1 to R3 and the eligibility part of R4 to R6 are tested in `EligibilityServiceTest` (Member 2). The enrollment results of R4 to R6 are tested in `CapacityServiceTest` (Member 3).
 
 ## Tests (`EligibilityServiceTest`)
 
 | ID | Test method | Type | Rule | Input | Expected | Justification |
 |---|---|---|---|---|---|---|
-| E1 | `eligibleWhenAllPrerequisitesCompleted` | Valid | R4 | SWE201 needs SWE101; student completed SWE101 | true | All conditions are satisfied. |
+| E1 | `eligibleWhenAllPrerequisitesCompleted` | Valid | R4-R6 | SWE201 needs SWE101; student completed SWE101 | true | All conditions are satisfied. |
 | E2 | `notEligibleWhenPrerequisiteMissing` | Invalid | R3 | SWE201 needs SWE101; student completed nothing | false; `missingPrerequisites` contains SWE101 | A missing prerequisite blocks enrollment, and the missing set names exactly which one. |
-| E3 | `eligibleWhenCourseHasNoPrerequisites` | Boundary (0 prerequisites) | R4 | Course without prerequisites; student completed nothing | true | An empty prerequisite set is trivially satisfied. |
+| E3 | `eligibleWhenCourseHasNoPrerequisites` | Boundary (0 prerequisites) | R4-R6 | Course without prerequisites; student completed nothing | true | An empty prerequisite set is trivially satisfied. |
 | E4 | `notEligibleWhenStudentIsNull` | Invalid | R1 | `isEligible(null, course)` | false | Invalid input is a decision condition and gives false. |
 | E5 | `notEligibleWhenCourseAlreadyCompleted` | Invalid | R2 | Student already completed SWE201; apply for SWE201 (no prerequisites) | false | Without the "already completed" check the result would be true, so this test isolates that check. |
-| E6 | `eligibilityDependsOnCompletedCourse` | Parameterized | R3, R4 | SWE201 needs SWE101; student completed `SWE101` / `SWE102` / `swe101` | true / false / false | `SWE102` is a wrong course. `swe101` is a case boundary: course codes are case-sensitive. |
+| E6 | `eligibilityDependsOnCompletedCourse` | Parameterized | R3, R4-R6 | SWE201 needs SWE101; student completed `SWE101` / `SWE102` / `swe101` | true / false / false | `SWE102` is a wrong course. `swe101` is a case boundary: course codes are case-sensitive. |
 | E7 | `notEligibleWhenCourseIsNull` | Invalid | R1 | `isEligible(student, null)` | false | The null check covers both parameters, so the course side needs its own test. |
 
 **Totals:** 6 `@Test` methods + 1 parameterized test (3 rows) = 9 test invocations.
