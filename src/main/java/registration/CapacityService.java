@@ -1,16 +1,29 @@
 package registration;
 
+import java.util.Objects;
+
 public class CapacityService {
+
     public boolean isFull(Course course) {
-        throw new UnsupportedOperationException("Member 3");
+        Objects.requireNonNull(course, "Course must not be null");
+        return course.getEnrolledStudentIds().size() >= course.getCapacity();
     }
 
     public boolean isAlreadyEnrolled(Student student, Course course) {
-        throw new UnsupportedOperationException("Member 3");
+        Objects.requireNonNull(student, "Student must not be null");
+        Objects.requireNonNull(course, "Course must not be null");
+        return course.getEnrolledStudentIds().contains(student.getId());
     }
 
-    /** Enrolls the student if there is room. Throws RegistrationException if the course is full or the student is already enrolled. */
     public void enroll(Student student, Course course) {
-        throw new UnsupportedOperationException("Member 3");
+        Objects.requireNonNull(student, "Student must not be null");
+        Objects.requireNonNull(course, "Course must not be null");
+        if (isAlreadyEnrolled(student, course)) {
+            throw new RegistrationException("Student already enrolled: " + student.getId());
+        }
+        if (!isFull(course)) {
+            course.getEnrolledStudentIds().add(student.getId());
+            student.getEnrolledCourses().add(course.getCode());
+        }
     }
 }
