@@ -22,11 +22,11 @@ The decision covers the whole enrollment: first eligibility (`EligibilityService
 | Student already enrolled in the course | - | - | - | Y | N | N |
 | Course is full | - | - | - | - | Y | N |
 | **Eligible** | false | false | false | true | true | true |
-| **Enrollment result** | not allowed | not allowed | not allowed | `RegistrationException` | `RegistrationException` | student enrolled |
+| **Enrollment result** | not allowed | not allowed | not allowed | `RegistrationException` | not enrolled, no exception | student enrolled |
 
 "-" means the condition is not evaluated, because an earlier condition already decides the result.
 
-R1 to R3 and the eligibility part of R4 to R6 are tested in `EligibilityServiceTest` (Member 2). The enrollment results of R4 to R6 are tested in `CapacityServiceTest` (Member 3).
+R1 to R3 and the eligibility part of R4 to R6 are tested in `EligibilityServiceTest` (Member 2). The enrollment results are tested in `CapacityServiceTest` (Member 3): R4 by `enroll_duplicateStudent_throwsRegistrationException`, R5 by `isFull_atExactCapacity_returnsTrueAndBlocksExtraStudent`, R6 by `enroll_whenCapacityAvailable_addsStudentToCourse`.
 
 ## Tests (`EligibilityServiceTest`)
 
