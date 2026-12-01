@@ -31,7 +31,7 @@ mvn test -Dtest=ValidatorTest
 | 2 | Göknil Bilge | Enrollment eligibility and prerequisites | `EligibilityService` | `EligibilityServiceTest` |
 | 3 | Deo Gratias| Course capacity and duplicate enrollment | `CapacityService` | |
 | 4 | Furkan Kındığılı | Course withdrawal | `WithdrawalService` | `WithdrawalServiceTest` |
-| 5 | Mohammad Alnajjar| Waitlist and promotion | `WaitlistService` | |
+| 5 | Mohammad Alnajjar| Waitlist and promotion | `WaitlistService` | `WaitlistServiceTest` |
 
 Test design for each area is in `docs/memberN/`.
 
