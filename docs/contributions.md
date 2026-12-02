@@ -15,7 +15,7 @@ Total: 84 JUnit test invocations, all passing. Each member wrote the code and th
 ## What each member did
 
 - **Member 1:** implemented `Validator`; equivalence partitioning and boundary tests with parameterized tests and exception assertions; control-flow graph and basis paths of `isValidCourseCode`; regression test for defect D-01 (non-ASCII digits); wrote the README with the run instructions (member names and group number were added later by Member 2).
-- **Member 2:** implemented `EligibilityService`; valid, invalid and boundary tests including a parameterized test; the group's enrollment decision table; control-flow graph and basis paths of `isEligible`; prepared the final submission package (contribution record, coverage report folder).
+- **Member 2:** set up the GitHub repository and the project skeleton (`pom.xml`, domain classes, empty service classes); implemented `EligibilityService`; valid, invalid and boundary tests including a parameterized test; the group's enrollment decision table; control-flow graph and basis paths of `isEligible`; prepared the final submission package (contribution record, coverage report folder).
 - **Member 3:** implemented `CapacityService`; capacity boundary tests, duplicate enrollment exception test and a parameterized capacity test.
 - **Member 4:** implemented `WithdrawalService`; valid, invalid, boundary and waitlist-interaction tests using a test double; control-flow graph and basis paths of `withdraw`; regression test for the student record defect.
 - **Member 5:** implemented `WaitlistService`; FIFO, boundary and exception tests; integration test with `WithdrawalService`; control-flow graph and basis paths of `promoteNext`; regression test for the student record defect.
