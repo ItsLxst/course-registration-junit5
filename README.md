@@ -29,7 +29,7 @@ mvn test -Dtest=ValidatorTest
 |---|---|---|---|---|
 | 1 | Yasser Aji | Student ID and course code validation | `Validator` | `ValidatorTest`, `ValidatorRegressionTest` |
 | 2 | Göknil Bilge | Enrollment eligibility and prerequisites | `EligibilityService` | `EligibilityServiceTest` |
-| 3 | Deo Gratias| Course capacity and duplicate enrollment | `CapacityService` | |
+| 3 | Deo Gratias| Course capacity and duplicate enrollment | `CapacityService` | `CapacityServiceTest`|
 | 4 | Furkan Kındığılı | Course withdrawal | `WithdrawalService` | `WithdrawalServiceTest` |
 | 5 | Mohammad Alnajjar| Waitlist and promotion | `WaitlistService` | `WaitlistServiceTest` |
 
