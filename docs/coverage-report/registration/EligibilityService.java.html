@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="tr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EligibilityService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">course-registration-junit5</a> &gt; <a href="index.source.html" class="el_package">registration</a> &gt; <span class="el_source">EligibilityService.java</span></div><h1>EligibilityService.java</h1><pre class="source lang-java linenums">package registration;
+
+import java.util.HashSet;
+import java.util.Set;
+
+<span class="fc" id="L6">public class EligibilityService {</span>
+    /** Returns true if the student has completed all prerequisites of the course. */
+    public boolean hasPrerequisites(Student student, Course course) {
+<span class="fc" id="L9">        return missingPrerequisites(student, course).isEmpty();</span>
+    }
+
+    /** Returns the missing prerequisite codes (empty set if none). */
+    public Set&lt;String&gt; missingPrerequisites(Student student, Course course) {
+<span class="fc" id="L14">        Set&lt;String&gt; missing = new HashSet&lt;&gt;(course.getPrerequisites());</span>
+<span class="fc" id="L15">        missing.removeAll(student.getCompletedCourses());</span>
+<span class="fc" id="L16">        return missing;</span>
+    }
+
+    /** Decision-table method: eligibility based on invalid input, prerequisites and already-completed courses. */
+    public boolean isEligible(Student student, Course course) {
+<span class="fc bfc" id="L21" title="All 4 branches covered.">        if (student == null || course == null) {</span>
+<span class="fc" id="L22">            return false;</span>
+        }
+<span class="fc bfc" id="L24" title="All 2 branches covered.">        if (student.getCompletedCourses().contains(course.getCode())) {</span>
+<span class="fc" id="L25">            return false;</span>
+        }
+<span class="fc" id="L27">        return hasPrerequisites(student, course);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

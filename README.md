@@ -15,7 +15,7 @@ IntelliJ IDEA also works without installing Maven: open the folder, let it impor
 mvn clean test
 ```
 
-The coverage report (JaCoCo) is written to `target/site/jacoco/index.html`. Open it in a browser.
+The coverage report (JaCoCo) is written to `target/site/jacoco/index.html` when you run `mvn clean test`. A saved copy of the last report is in `docs/coverage-report/index.html`. Open it in a browser.
 
 Run one test class:
 

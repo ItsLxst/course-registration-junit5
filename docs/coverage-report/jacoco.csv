@@ -1,0 +1,9 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+course-registration-junit5,registration,RegistrationException,0,4,0,0,0,2,0,1,0,1
+course-registration-junit5,registration,Validator,0,103,0,32,0,22,0,21,0,5
+course-registration-junit5,registration,EligibilityService,0,41,0,6,0,10,0,7,0,4
+course-registration-junit5,registration,CapacityService,0,68,0,6,0,14,0,7,0,4
+course-registration-junit5,registration,Student,3,28,0,0,1,9,1,4,1,4
+course-registration-junit5,registration,Course,0,39,0,0,0,12,0,6,0,6
+course-registration-junit5,registration,WithdrawalService,0,58,0,8,0,15,0,7,0,3
+course-registration-junit5,registration,WaitlistService,0,153,0,24,0,35,0,17,0,5
