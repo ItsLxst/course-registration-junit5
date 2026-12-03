@@ -39,5 +39,5 @@ Test design for each area is in `docs/memberN/`.
 
 - Student ID: exactly 8 digits, like `20231234`
 - Course code: 3 uppercase letters then 3 digits, like `SWE431`
-- Null or missing input throws `IllegalArgumentException` (exception: `EligibilityService.isEligible` returns `false` instead)
-- A rule broken during registration (full course, not enrolled, and so on) throws `RegistrationException`
+- Null or missing input throws `IllegalArgumentException` (exceptions: `EligibilityService.isEligible` returns `false` instead, and `CapacityService` throws `NullPointerException`)
+- A rule broken during registration (full course, not enrolled, and so on) throws `RegistrationException` (exception: `CapacityService.enroll` on a full course does nothing and throws nothing)
